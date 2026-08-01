@@ -1,6 +1,14 @@
-import { Component, signal, computed } from "@angular/core";
+import {
+  Component,
+  computed,
+  inject,
+  signal,
+} from "@angular/core";
+import { rxResource } from "@angular/core/rxjs-interop";
+
 import { CourseCardComponent } from "../../ui/course-card/course-card.component";
 import { Course } from "../../models/course.model";
+import { CourseService } from "../../services/course.service";
 
 @Component({
   selector: "app-student-dashboard",
@@ -10,63 +18,36 @@ import { Course } from "../../models/course.model";
   styleUrl: "./student-dashboard.component.scss",
 })
 export class StudentDashboardComponent {
+  // Inject the CourseService
+  private api = inject(CourseService);
 
-  
+  // Student information
   studentName = signal("Getayalew Teshale");
   earnedCredits = signal(45);
 
+  // Computed signal
   graduationStatus = computed(() =>
     this.earnedCredits() >= 120
       ? "Eligible for Graduation"
       : "In Progress"
   );
 
-availableCourses = signal<Course[]>([
-  {
-    id: 1,
-    title: "Advanced Java Services",
-    code: "CSE-101",
-    maxCapacity: 30,
-    enrollmentCount: 10,
-  },
-  {
-    id: 2,
-    title: "Angular UI Lab",
-    code: "CSE-210",
-    maxCapacity: 25,
-    enrollmentCount: 25,
-  },
-  {
-    id: 3,
-    title: "Database Design",
-    code: "CSE-305",
-    maxCapacity: 20,
-    enrollmentCount: 18,
-  },
-  {
-    id: 4,
-    title: "API Security Workshop",
-    code: "CSE-420",
-    maxCapacity: 40,
-    enrollmentCount: 15,
-  },
-]);
+  // Load courses from the ASP.NET Core API
+  coursesResource = rxResource({
+    stream: () => this.api.getAll(),
+  });
 
-
+  // Selected course
   selectedCourse = signal<Course | null>(null);
 
-
-
-
-  handleEnroll(course: Course) {
-    this.selectedCourse.set(course);
-
-    console.log("Enrollment requested for:", course.title);
-  }
-
-
-  // Existing method
+  // Update earned credits
   registerForClass() {
     this.earnedCredits.update((c) => c + 3);
+  }
+
+  // Handle enrollment request
+  handleEnroll(course: Course) {
+    this.selectedCourse.set(course);
+    console.log("Enrollment requested for:", course.title);
   }
 }
