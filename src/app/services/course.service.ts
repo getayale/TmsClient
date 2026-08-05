@@ -14,7 +14,7 @@ export class CourseService {
   private http = inject(HttpClient);
 
  
-  private baseUrl = "http://localhost:5116/api/courses";
+  private baseUrl = "http://localhost:5097/api/courses";
 
   getAll(page = 1, pageSize = 50) {
     return this.http

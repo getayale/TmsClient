@@ -1,25 +1,61 @@
 import { Routes } from "@angular/router";
 
 export const routes: Routes = [
+
   {
     path: "dashboard",
     loadComponent: () =>
-      import("./features/student-dashboard/student-dashboard.component").then(
-        (m) => m.StudentDashboardComponent,
-      ),
+      import("./features/student-dashboard/student-dashboard.component")
+        .then(
+          (m) => m.StudentDashboardComponent
+        ),
   },
+
+
   {
-  path: "courses/:id",
-  loadComponent: () =>
-    import("./features/course-detail/course-detail.component").then(
-      (m) => m.CourseDetailComponent
-),
- } ,{
-  path: "enroll",
-  loadComponent: () =>
-    import("./features/enrollment-form/enrollment-form.component").then(
-      (m) => m.EnrollmentFormComponent
-    ),
-},
-  { path: "", redirectTo: "dashboard", pathMatch: "full" },
+    path: "instructor",
+    loadComponent: () =>
+      import("./features/instructor-dashboard/instructor-dashboard")
+        .then(
+          (m) => m.InstructorDashboardComponent
+        ),
+  },
+
+
+  {
+    path: "enrollments",
+    loadComponent: () =>
+      import("./features/enrollment-list/enrollment-list")
+        .then(
+          (m) => m.EnrollmentListComponent
+        ),
+  },
+
+
+  {
+    path: "courses/:id",
+    loadComponent: () =>
+      import("./features/course-detail/course-detail.component")
+        .then(
+          (m) => m.CourseDetailComponent
+        ),
+  },
+
+
+  {
+    path: "enroll",
+    loadComponent: () =>
+      import("./features/enrollment-form/enrollment-form.component")
+        .then(
+          (m) => m.EnrollmentFormComponent
+        ),
+  },
+
+
+  {
+    path: "",
+    redirectTo: "dashboard",
+    pathMatch: "full"
+  }
+
 ];
