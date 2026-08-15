@@ -1,32 +1,16 @@
 import { computed, inject } from '@angular/core';
 
-import {
-  signalStore,
-  withComputed,
-  withMethods,
-  patchState,
-  withState
-} from '@ngrx/signals';
+import {signalStore,withComputed,withMethods,patchState,withState} from '@ngrx/signals';
 
-import {
-  withEntities,
-  setAllEntities,
-  updateEntity
-} from '@ngrx/signals/entities';
+import {withEntities,setAllEntities,updateEntity} from '@ngrx/signals/entities';
 
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 
-import {
-  pipe,
-  concatMap,
-  tap,
-  catchError,
-  EMPTY
-} from 'rxjs';
+import {pipe,concatMap,switchMap,tap,catchError,EMPTY} from 'rxjs';
 
 import { Enrollment } from '../models/enrollment.model';
 import { EnrollmentService } from '../services/enrollment.service';
-
+import { LiveSyncService } from '../services/live-sync.service';
 
 
 export const EnrollmentStore = signalStore(
@@ -46,8 +30,8 @@ export const EnrollmentStore = signalStore(
   }),
 
 
-
- withEntities<Enrollment>(),
+  // Enrollment collection
+  withEntities<Enrollment>(),
 
 
   // Derived state
@@ -62,7 +46,6 @@ export const EnrollmentStore = signalStore(
     ),
 
 
-
     approvedCount: computed(() =>
 
       store.entities()
@@ -70,7 +53,6 @@ export const EnrollmentStore = signalStore(
         .length
 
     ),
-
 
 
     rejectedCount: computed(() =>
@@ -84,20 +66,72 @@ export const EnrollmentStore = signalStore(
   })),
 
 
-
   // Store methods
   withMethods(
 
     (
       store,
-      api = inject(EnrollmentService)
+      api = inject(EnrollmentService),
+      sync = inject(LiveSyncService)
 
     ) => ({
 
 
+   
 
-      // Load enrollments for a student
+      listenForLiveUpdates: rxMethod<void>(
 
+        pipe(
+
+          // Start SignalR connection
+          tap(() => {
+
+            sync.connect();
+
+          }),
+
+
+          // Listen continuously for SignalR events
+          switchMap(() => sync.events$),
+
+
+          // Update store when server broadcasts
+          tap(event => {
+
+            console.log(
+              'Live enrollment update:',
+              event
+            );
+
+
+            patchState(
+
+              store,
+
+              updateEntity({
+
+                id: Number(event.id),
+
+                changes: {
+
+                  status: event.status
+
+                }
+
+              })
+
+            );
+
+          })
+
+        )
+
+      ),
+
+
+
+  
+  
       loadEnrollments: rxMethod<number>(
 
         pipe(
@@ -113,7 +147,6 @@ export const EnrollmentStore = signalStore(
             })
 
           ),
-
 
 
           concatMap(studentId =>
@@ -147,8 +180,12 @@ export const EnrollmentStore = signalStore(
                 }),
 
 
-
                 catchError(error => {
+
+                  console.error(
+                    'Loading enrollments failed:',
+                    error
+                  );
 
 
                   patchState(store, {
@@ -160,9 +197,7 @@ export const EnrollmentStore = signalStore(
                   });
 
 
-
                   return EMPTY;
-
 
                 })
 
@@ -176,21 +211,14 @@ export const EnrollmentStore = signalStore(
 
 
 
-
-
-      // Approve enrollment
-      // Optimistic UI update
+   
 
       approveEnrollment: rxMethod<number>(
 
         pipe(
 
-
-
+          // Optimistic update
           tap(id => {
-
-
-            // Update UI immediately
 
             patchState(
 
@@ -210,24 +238,17 @@ export const EnrollmentStore = signalStore(
 
             );
 
-
           }),
 
 
-
-
-
+          // Send approval to server
           concatMap(id =>
-
 
             api.approve(id)
 
               .pipe(
 
-
-
                 catchError(error => {
-
 
                   console.error(
                     'Approval failed:',
@@ -235,9 +256,7 @@ export const EnrollmentStore = signalStore(
                   );
 
 
-
-                  // Rollback
-
+                  // Rollback optimistic update
                   patchState(
 
                     store,
@@ -257,7 +276,6 @@ export const EnrollmentStore = signalStore(
                   );
 
 
-
                   patchState(store, {
 
                     error:
@@ -266,22 +284,17 @@ export const EnrollmentStore = signalStore(
                   });
 
 
-
                   return EMPTY;
-
 
                 })
 
               )
 
-
           )
-
 
         )
 
       )
-
 
     })
 

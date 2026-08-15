@@ -50,7 +50,11 @@ export const routes: Routes = [
           (m) => m.EnrollmentFormComponent
         ),
   },
-
+{
+  path:"grade-submission",
+  loadComponent:()=>
+  import("./features/grade-submission/grade-submission.component").then((m)=>m.GradeSubmissionComponent),
+},
 
   {
     path: "",
