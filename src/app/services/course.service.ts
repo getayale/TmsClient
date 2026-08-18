@@ -1,7 +1,9 @@
 import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { map } from "rxjs/operators";
+
 import { environment } from "../../environments/environment";
+
 import {
   Course,
   CourseDetail,
@@ -15,7 +17,7 @@ export class CourseService {
   private http = inject(HttpClient);
 
  
-  private readonly base='${environmnet.apiUrl}/Courses';
+  private readonly base=`${environment.apiUrl}/Courses`;
 
   getAll(page = 1, pageSize = 50) {
     return this.http
