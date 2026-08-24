@@ -20,6 +20,8 @@ import { routes } from "./app.routes";
 
 import { credentialsInterceptor } from "./interceptors/credentials.interceptor";
 
+import { errorInterceptor } from "./interceptors/error.interceptor";
+
 
 export const appConfig: ApplicationConfig = {
 
@@ -36,7 +38,8 @@ export const appConfig: ApplicationConfig = {
 
       // Send cookies with HTTP requests
       withInterceptors([
-        credentialsInterceptor
+        credentialsInterceptor,
+        errorInterceptor 
       ]),
 
       // Configure XSRF protection

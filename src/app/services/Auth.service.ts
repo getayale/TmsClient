@@ -32,7 +32,7 @@ export class AuthService {
     // Server creates the HttpOnly tms_auth cookie
     await firstValueFrom(
       this.http.post<void>(
-        "/api/v1/auth/login",
+        "/api/v2/auth/login",
         credentials
       )
     );
@@ -40,7 +40,7 @@ export class AuthService {
     // Browser automatically sends tms_auth cookie
     const user = await firstValueFrom(
       this.http.get<TmsUser>(
-        "/api/v1/auth/me"
+        "/api/v2/auth/me"
       )
     );
 
