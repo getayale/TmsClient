@@ -22,6 +22,8 @@ import { credentialsInterceptor } from "./interceptors/credentials.interceptor";
 
 import { errorInterceptor } from "./interceptors/error.interceptor";
 
+import { jwtInterceptor } from "./interceptors/jwt-interceptor";
+
 
 export const appConfig: ApplicationConfig = {
 
@@ -36,13 +38,12 @@ export const appConfig: ApplicationConfig = {
 
     provideHttpClient(
 
-      // Send cookies with HTTP requests
       withInterceptors([
         credentialsInterceptor,
-        errorInterceptor 
+        jwtInterceptor,
+        errorInterceptor
       ]),
 
-      // Configure XSRF protection
       withXsrfConfiguration({
         cookieName: "XSRF-TOKEN",
         headerName: "X-XSRF-TOKEN"

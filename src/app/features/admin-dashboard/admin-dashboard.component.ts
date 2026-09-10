@@ -1,17 +1,15 @@
-import { Component, inject } from "@angular/core";
-import { Router } from "@angular/router";
+import { Component } from "@angular/core";
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: "app-admin-dashboard",
-  imports: [],
+  standalone: true,
+  imports: [
+    RouterLink
+  ],
   templateUrl: "./admin-dashboard.component.html",
-  styleUrl: "./admin-dashboard.component.scss",
+  styleUrl: "./admin-dashboard.component.scss"
 })
 export class AdminDashboardComponent {
 
-  private router = inject(Router);
-
-  goHome(): void {
-    this.router.navigate(["/"]);
-  }
 }

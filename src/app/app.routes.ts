@@ -1,9 +1,10 @@
 import { Routes } from "@angular/router";
+import { roleGuard } from "./guard/role.guard";
 
 export const routes: Routes = [
 
   // =========================
-  // Public Pages
+  // PUBLIC PAGES
   // =========================
 
   {
@@ -16,13 +17,12 @@ export const routes: Routes = [
   {
     path: "login",
     loadComponent: () =>
-      import("./features/login/login.component")
+      import("./features/")
         .then((m) => m.LoginComponent),
   },
 
-
   // =========================
-  // Admin
+  // ADMIN
   // =========================
 
   {
@@ -30,11 +30,25 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./features/admin-dashboard/admin-dashboard.component")
         .then((m) => m.AdminDashboardComponent),
+
+    canActivate: [
+      roleGuard("Admin")
+    ],
   },
 
+  {
+    path: "admin/users/create",
+    loadComponent: () =>
+      import("./features/admin-dashboard/create-user/create-user")
+        .then((m) => m.CreateUserComponent),
+
+    canActivate: [
+      roleGuard("Admin")
+    ],
+  },
 
   // =========================
-  // Student
+  // STUDENT
   // =========================
 
   {
@@ -42,11 +56,14 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./features/student-dashboard/student-dashboard.component")
         .then((m) => m.StudentDashboardComponent),
+
+    canActivate: [
+      roleGuard("Student")
+    ],
   },
 
-
   // =========================
-  // Instructor
+  // INSTRUCTOR
   // =========================
 
   {
@@ -54,11 +71,14 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./features/instructor-dashboard/instructor-dashboard")
         .then((m) => m.InstructorDashboardComponent),
+
+    canActivate: [
+      roleGuard("Instructor")
+    ],
   },
 
-
   // =========================
-  // Enrollments
+  // ENROLLMENTS
   // =========================
 
   {
@@ -75,9 +95,8 @@ export const routes: Routes = [
         .then((m) => m.EnrollmentFormComponent),
   },
 
-
   // =========================
-  // Courses
+  // COURSES
   // =========================
 
   {
@@ -87,9 +106,15 @@ export const routes: Routes = [
         .then((m) => m.CourseDetailComponent),
   },
 
+  {
+    path: "courses",
+    loadComponent: () =>
+      import("./features/course/course")
+        .then((m) => m.CourseComponent),
+  },
 
   // =========================
-  // Grades
+  // GRADES
   // =========================
 
   {
@@ -97,11 +122,25 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./features/grade-submission/grade-submission.component")
         .then((m) => m.GradeSubmissionComponent),
+
+    canActivate: [
+      roleGuard("Instructor")
+    ],
   },
 
+  // =========================
+  // UNAUTHORIZED
+  // =========================
+
+  {
+    path: "unauthorized",
+    loadComponent: () =>
+      import("./pages/unauthorized/unauthorized.component")
+        .then((m) => m.UnauthorizedComponent),
+  },
 
   // =========================
-  // Fallback
+  // FALLBACK
   // =========================
 
   {

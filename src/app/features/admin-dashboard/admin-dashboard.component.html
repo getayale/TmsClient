@@ -1,18 +1,33 @@
 <div class="admin-dashboard">
 
-  <div class="dashboard-header">
-    <div>
-      <h1>Hello, Admin 👋</h1>
-      <p>Welcome to the TMS administration dashboard.</p>
-    </div>
+  <h1>Admin Dashboard</h1>
 
-    <button
-      type="button"
-      class="home-button"
-      (click)="goHome()"
+  <p>Welcome to the TMS administration panel.</p>
+
+  <div class="dashboard-actions">
+
+    <a
+      routerLink="/admin/users/create"
+      class="dashboard-card"
     >
-      ← Back to Home
-    </button>
+      <h2>Create User</h2>
+
+      <p>
+        Create a new Admin, Instructor, or Student account.
+      </p>
+    </a>
+
+    <a
+      routerLink="/courses"
+      class="dashboard-card"
+    >
+      <h2>Courses</h2>
+
+      <p>
+        Manage TMS courses.
+      </p>
+    </a>
+
   </div>
 
 </div>

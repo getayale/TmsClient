@@ -1,0 +1,200 @@
+<div class="create-user">
+
+  <div class="header">
+
+    <h1>Create User</h1>
+
+    <p>
+      Create a new TMS user account.
+    </p>
+
+  </div>
+
+
+  @if (successMessage) {
+
+    <div class="success-message">
+      {{ successMessage }}
+    </div>
+
+  }
+
+
+  @if (errorMessage) {
+
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+
+  }
+
+
+  <form
+    [formGroup]="userForm"
+    (ngSubmit)="createUser()"
+  >
+
+    <!-- First Name -->
+
+    <div class="form-group">
+
+      <label for="firstName">
+        First Name
+      </label>
+
+      <input
+        id="firstName"
+        type="text"
+        formControlName="firstName"
+        placeholder="Enter first name"
+      />
+
+      @if (
+        userForm.controls.firstName.touched &&
+        userForm.controls.firstName.invalid
+      ) {
+
+        <small>
+          First name is required.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Last Name -->
+
+    <div class="form-group">
+
+      <label for="lastName">
+        Last Name
+      </label>
+
+      <input
+        id="lastName"
+        type="text"
+        formControlName="lastName"
+        placeholder="Enter last name"
+      />
+
+      @if (
+        userForm.controls.lastName.touched &&
+        userForm.controls.lastName.invalid
+      ) {
+
+        <small>
+          Last name is required.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Email -->
+
+    <div class="form-group">
+
+      <label for="email">
+        Email
+      </label>
+
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="user@example.com"
+      />
+
+      @if (
+        userForm.controls.email.touched &&
+        userForm.controls.email.invalid
+      ) {
+
+        <small>
+          Enter a valid email address.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Password -->
+
+    <div class="form-group">
+
+      <label for="password">
+        Password
+      </label>
+
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Minimum 12 characters"
+      />
+
+      @if (
+        userForm.controls.password.touched &&
+        userForm.controls.password.invalid
+      ) {
+
+        <small>
+          Password must contain at least 12 characters.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Role -->
+
+    <div class="form-group">
+
+      <label for="role">
+        Role
+      </label>
+
+      <select
+        id="role"
+        formControlName="role"
+      >
+
+        <option value="Admin">
+          Admin
+        </option>
+
+        <option value="Instructor">
+          Instructor
+        </option>
+
+        <option value="Student">
+          Student
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <!-- Submit -->
+
+    <button
+      type="submit"
+      [disabled]="loading"
+    >
+
+      @if (loading) {
+        Creating...
+      } @else {
+        Create User
+      }
+
+    </button>
+
+  </form>
+
+</div>

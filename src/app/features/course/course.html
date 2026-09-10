@@ -1,0 +1,55 @@
+@for (
+  course of courses;
+  track course.id
+) {
+
+  <div class="course-card">
+
+    <h2>
+      {{ course.code }}
+    </h2>
+
+    <h3>
+      {{ course.title }}
+    </h3>
+
+    <p>
+      Maximum Capacity:
+      {{ course.maxCapacity }}
+    </p>
+
+    <p>
+      Enrolled:
+      {{ course.enrollmentCount }}
+    </p>
+
+    <!-- Student Action -->
+
+    @if (auth.hasRole("Student")) {
+
+      <button
+        type="button">
+
+        Enroll
+
+      </button>
+
+    }
+
+    <!-- Admin Action -->
+
+    @if (auth.hasRole("Admin")) {
+
+      <button
+        type="button"
+        class="btn-danger">
+
+        Delete Course
+
+      </button>
+
+    }
+
+  </div>
+
+}

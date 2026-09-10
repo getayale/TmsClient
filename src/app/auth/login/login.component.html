@@ -1,0 +1,112 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <h1>Welcome Back</h1>
+
+    <p class="subtitle">
+      Sign in to your TMS account
+    </p>
+
+    @if (error) {
+      <div class="error-message">
+        {{ error }}
+      </div>
+    }
+
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="login()"
+    >
+
+      <!-- Email -->
+      <div class="form-group">
+
+        <label for="email">
+          Email
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+        />
+
+        @if (
+          loginForm.controls.email.touched &&
+          loginForm.controls.email.invalid
+        ) {
+          <small class="validation-error">
+
+            @if (
+              loginForm.controls.email.errors?.['required']
+            ) {
+              Email is required.
+            }
+
+            @if (
+              loginForm.controls.email.errors?.['email']
+            ) {
+              Enter a valid email address.
+            }
+
+          </small>
+        }
+
+      </div>
+
+
+      <!-- Password -->
+      <div class="form-group">
+
+        <label for="password">
+          Password
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+
+        @if (
+          loginForm.controls.password.touched &&
+          loginForm.controls.password.invalid
+        ) {
+          <small class="validation-error">
+            Password is required.
+          </small>
+        }
+
+      </div>
+
+
+      <!-- Login -->
+      <button
+        type="submit"
+        [disabled]="loading"
+      >
+        @if (loading) {
+          Signing in...
+        } @else {
+          Login
+        }
+      </button>
+
+    </form>
+
+
+    <!-- Back to Home -->
+
+    <a
+      routerLink="/"
+      class="back-home"
+    >
+      ← Back to Home
+    </a>
+
+  </div>
+
+</div>

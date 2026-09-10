@@ -1,32 +1,31 @@
-.home{
-    max-width: 800px;
-
-    margin: 100px auto;
-    padding: 40px;
-
-    text-align: center; 
+.home {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 h1 {
-  margin-bottom: 30px;
-  font-size: 2.5rem;
-  color: #1e293b;
+  font-size: 36px;
+  margin-bottom: 10px;
 }
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
+
+p {
+  color: #666;
+  margin-bottom: 25px;
 }
 
 a {
-  padding: 12px 20px;
-  border-radius: 6px;
-  background: #2563eb;
+  display: inline-block;
+  padding: 12px 28px;
+  background: #1976d2;
   color: white;
   text-decoration: none;
+  border-radius: 6px;
 }
 
 a:hover {
-  background: #1d4ed8;
+  background: #125ca1;
 }
