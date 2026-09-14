@@ -1,0 +1,77 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="login-header">
+
+      <h1>Welcome Back</h1>
+
+      <p>
+        Sign in to your TMS account.
+      </p>
+
+    </div>
+
+    @if (error()) {
+
+      <div class="error-message">
+        {{ error() }}
+      </div>
+
+    }
+
+    <form
+      (ngSubmit)="login()"
+      #loginForm="ngForm">
+
+      <div class="form-group">
+
+        <label for="email">
+          Email
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          autocomplete="email"
+          placeholder="Enter your email">
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="password">
+          Password
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          autocomplete="current-password"
+          placeholder="Enter your password">
+
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loading() || loginForm.invalid">
+
+        @if (loading()) {
+          Signing in...
+        } @else {
+          Sign In
+        }
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,6 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InstructorDashboardComponent } from './instructor-dashboard';
+import {
+  describe,
+  it,
+  expect,
+  beforeEach,
+  afterEach
+} from 'vitest';
 
 describe('InstructorDashboard', () => {
   let component: InstructorDashboardComponent;

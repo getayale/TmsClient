@@ -1,6 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { AdminDashboardComponent } from './admin-dashboard.component';
+
+import {
+  describe,
+  it,
+  expect,
+  beforeEach
+} from 'vitest';
 
 describe('AdminDashboardComponent', () => {
   let component: AdminDashboardComponent;
@@ -9,10 +17,14 @@ describe('AdminDashboardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AdminDashboardComponent],
+      providers: [
+        provideRouter([])
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(AdminDashboardComponent);
     component = fixture.componentInstance;
+
     await fixture.whenStable();
   });
 

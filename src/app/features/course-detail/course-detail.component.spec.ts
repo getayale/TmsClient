@@ -1,6 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { CourseDetailComponent } from './course-detail.component';
+
+import {
+  describe,
+  it,
+  expect,
+  beforeEach
+} from 'vitest';
 
 describe('CourseDetailComponent', () => {
   let component: CourseDetailComponent;
@@ -9,10 +17,17 @@ describe('CourseDetailComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CourseDetailComponent],
+      providers: [
+        provideRouter([])
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(CourseDetailComponent);
+
+    fixture.componentRef.setInput('id', 1);
+
     component = fixture.componentInstance;
+
     await fixture.whenStable();
   });
 

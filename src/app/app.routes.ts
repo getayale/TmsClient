@@ -17,7 +17,7 @@ export const routes: Routes = [
   {
     path: "login",
     loadComponent: () =>
-      import("./features/")
+      import("./features/login/login/login")
         .then((m) => m.LoginComponent),
   },
 
@@ -27,6 +27,17 @@ export const routes: Routes = [
 
   {
     path: "admin",
+    loadComponent: () =>
+      import("./features/admin-dashboard/admin-dashboard.component")
+        .then((m) => m.AdminDashboardComponent),
+
+    canActivate: [
+      roleGuard("Admin")
+    ],
+  },
+
+  {
+    path: "command-center",
     loadComponent: () =>
       import("./features/admin-dashboard/admin-dashboard.component")
         .then((m) => m.AdminDashboardComponent),
@@ -135,7 +146,7 @@ export const routes: Routes = [
   {
     path: "unauthorized",
     loadComponent: () =>
-      import("./pages/unauthorized/unauthorized.component")
+      import("./pages/unauthorized/unauthorized/unauthorized")
         .then((m) => m.UnauthorizedComponent),
   },
 

@@ -1,17 +1,24 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {
+  describe,
+  it,
+  expect,
+  beforeEach,
+  afterEach
+} from 'vitest';
 
-import { CreateUser } from './create-user';
+import { CreateUserComponent } from './create-user';
 
 describe('CreateUser', () => {
-  let component: CreateUser;
-  let fixture: ComponentFixture<CreateUser>;
+  let component: CreateUserComponent;
+  let fixture: ComponentFixture<CreateUserComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CreateUser],
+      imports: [CreateUserComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CreateUser);
+    fixture = TestBed.createComponent(CreateUserComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

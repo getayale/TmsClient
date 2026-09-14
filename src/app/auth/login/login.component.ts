@@ -73,7 +73,7 @@ export class LoginComponent {
 
       // Navigate after successful login
       this.router.navigate([
-        "/dashboard"
+        "/command-center"
       ]);
 
     } catch (err: any) {
